@@ -1,0 +1,12 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+import { reasons } from '../data.js';
+---
+<section id="why" class="rails relative overflow-hidden pt-(--gap)">
+  <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-[7%]">
+    <div class="flex flex-col"><div data-reveal><Eyebrow>Почему мы</Eyebrow><h2 class="h2">Надежный партнер для сложных подъемов</h2><p class="mt-5 max-w-md">Думаем о вашей задаче, а не о том, как сдать машину подороже.</p></div>
+      <img src="/photos/ac700-cut.webp" alt="Оранжевый девятиосный автокран Terex-Demag AC 700" width="1500" height="502" loading="lazy" class="crane-cut mt-8 w-[112%] max-w-none -ml-[6%] max-lg:order-last lg:mt-auto lg:mb-20 lg:-ml-[14%] lg:w-[138%]" /></div>
+    <ul class="grid content-start gap-4 sm:grid-cols-2 lg:gap-6 lg:pb-56">{reasons.map(([i, t, d]) => <li class="relative z-1 bg-white p-6 lg:p-8" data-reveal><Icon name={i} class="size-12 text-coal" /><h3 class="h4 mt-6">{t}</h3><p class="mt-2.5">{d}</p></li>)}</ul>
+  </div>
+</section>

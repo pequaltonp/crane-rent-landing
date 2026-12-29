@@ -1,0 +1,12 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { faq } from '../data.js';
+---
+<section class="rails relative overflow-hidden py-(--gap)">
+  <div class="wrap grid gap-10 lg:grid-cols-2">
+    <div><Eyebrow>Вопросы</Eyebrow><h2 class="h2 max-w-lg">Частые вопросы об аренде</h2><div class="mosaic mt-12 hidden aspect-[1.35] w-[88%] lg:block" aria-hidden="true"><img src="/photos/convoy.webp" alt="" loading="lazy" class="size-full object-cover" /></div></div>
+    <div class="relative z-1 grid content-start gap-3">
+      {faq.map(([q, a], i) => <details class="faq bg-white" name="faq" open={i === 0}><summary class="h4 flex cursor-pointer items-center justify-between gap-5 p-5 lg:px-7 lg:py-6">{q}<i class="faq__sign" aria-hidden="true"></i></summary><p class="px-5 pb-6 lg:px-7">{a}</p></details>)}
+    </div>
+  </div>
+</section>

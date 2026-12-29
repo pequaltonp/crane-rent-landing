@@ -1,0 +1,13 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { news } from '../data.js';
+const pics = ['ltm-blue', 'outrigger', 'ac700', 'service-3'];
+---
+<section id="news" class="rails relative py-(--gap)">
+  <div class="wrap">
+    <Eyebrow>Новости</Eyebrow><h2 class="h2 max-w-2xl">Полезное о кранах и подъемах</h2>
+    <div class="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+      {news.map(([title, text, tag], i) => <article data-reveal><img src={`/photos/${pics[i]}.webp`} alt="" width="1200" height="860" loading="lazy" class="aspect-[1.4] w-full object-cover" /><p class="mt-5 text-sm">{tag}</p><h3 class="h4 mt-2">{title}</h3><p class="mt-3">{text}</p></article>)}
+    </div>
+  </div>
+</section>

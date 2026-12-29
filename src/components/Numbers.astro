@@ -1,0 +1,9 @@
+---
+const nums = [['5', 'моделей кранов в парке'], ['700 т', 'максимальная грузоподъемность'], ['24/7', 'принимаем заявки'], ['9 осей', 'у самой большой машины']];
+---
+<section class="rails rails--dark relative bg-night py-(--gap) text-white" aria-label="Компания в цифрах">
+  <div class="wrap relative grid items-end gap-10 lg:grid-cols-[1.25fr_1fr]" data-reveal>
+    <h2 class="h2-xl max-w-2xl">Парк, которого хватает и для двора, и для завода</h2>
+    <dl class="grid grid-cols-2">{nums.map(([n, t], i) => <div class:list={['flex flex-col-reverse justify-end gap-2 border-white/20 py-6', i % 2 ? 'border-l pl-6' : 'pr-4', i < 2 && 'border-b']}><dt class="text-sm">{t}</dt><dd class="font-display text-4xl font-medium tracking-tight lg:text-5xl">{n}</dd></div>)}</dl>
+  </div>
+</section>

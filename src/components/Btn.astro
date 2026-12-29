@@ -1,0 +1,9 @@
+---
+/* tone: accent | white | dark. frame — уголки вокруг кнопки */
+const { href, tone = 'dark', frame = true, class: cls = '', ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const tones = { accent: 'bg-accent text-coal hover:bg-white', white: 'bg-white text-coal hover:bg-accent', dark: 'bg-coal text-white hover:bg-accent hover:text-coal' };
+---
+<Tag href={href} class:list={['btn group inline-flex disabled:opacity-50', frame && 'btn--frame', cls]} {...rest}>
+  <span class:list={['flex min-h-13 items-center gap-2.5 px-6 text-sm font-medium whitespace-nowrap transition-colors duration-300', tones[tone]]}><i class:list={['size-1.5 transition-colors', tone === 'accent' ? 'bg-coal' : 'bg-accent group-hover:bg-coal']}></i><slot /></span>
+</Tag>

@@ -1,0 +1,26 @@
+---
+import Btn from './Btn.astro';
+---
+<section class="hero rails rails--dark relative flex min-h-svh flex-col overflow-hidden bg-night pt-[calc(var(--head)+36px)] text-white lg:min-h-[max(680px,min(100svh,66vw))] lg:pt-[calc(var(--head)+5vw)]">
+  <svg class="absolute inset-x-0 bottom-0 h-3/4 w-full" viewBox="0 0 1440 700" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#33211a" /><stop offset="1" stop-color="#1c120e" /></linearGradient>
+      <linearGradient id="d2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3a1f13" /><stop offset="1" stop-color="#5d3420" /></linearGradient>
+      <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6b3f27" /><stop offset="1" stop-color="#2a1610" /></linearGradient>
+    </defs>
+    <path fill="url(#d1)" d="M0 190 90 150 190 185 300 120 390 165 520 130 640 200 760 160 900 210 1040 150 1180 190 1310 110 1440 160V700H0z" />
+    <path fill="url(#d2)" d="M0 390C120 350 210 360 330 400S560 430 700 440 960 420 1090 350 1300 200 1440 170V700H0z" />
+    <path fill="url(#d3)" d="M0 520C200 490 420 530 640 520S1120 490 1440 500V700H0z" />
+  </svg>
+  <div class="wrap relative z-2 lg:pointer-events-none">
+    <h1 class="h1">Аренда<br />автокранов<br />от 45 до<br />700 тонн</h1>
+    <div class="mt-6 lg:mt-[3vw] lg:pl-[11%] lg:[&_a]:pointer-events-auto">
+      <p class="max-w-sm text-lg leading-normal">Техника с экипажем для строительных и промышленных объектов Казахстана.</p>
+      <Btn href="#consult" tone="white" class="mt-7">Подобрать кран</Btn>
+    </div>
+  </div>
+  <div class="hero__stage relative mt-auto lg:absolute">
+    <p class="word" aria-hidden="true">Высота</p>
+    <div class="hero__crane"><img src="/photos/hero.webp" alt="Желтый пятиосный автокран Liebherr LTM 1200" width="1186" height="717" fetchpriority="high" /><i class="hero__beacon" aria-hidden="true"></i></div>
+  </div>
+</section>

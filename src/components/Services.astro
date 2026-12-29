@@ -1,0 +1,24 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Btn from './Btn.astro';
+import { services, serviceScenes, serviceLast } from '../data.js';
+---
+<!-- Ролик перематывается скроллом (main.js). Без скриптов и при reduced motion — обычные карточки с фото -->
+<section id="services" data-services data-last={serviceLast} class="services relative bg-brown text-white" aria-labelledby="services-title">
+  <div class="services__screen py-(--gap)">
+    <div class="services__stage" aria-hidden="true"><video data-services-video muted playsinline preload="none" tabindex="-1"></video></div>
+    <div data-scene="0 26" class="services__head wrap text-center"><Eyebrow>Услуги</Eyebrow><h2 id="services-title" class="h2 mx-auto max-w-4xl">Закрываем весь цикл работ с тяжелой техникой</h2></div>
+    <ul class="services__list wrap mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map(([title, text], i) => (
+        <li data-scene={serviceScenes[i].join(' ')} class="service">
+          <img src={`/photos/service-${i + 1}.webp`} alt="" loading="lazy" class="service__photo mb-6 aspect-[1.75] w-full object-cover" />
+          <p class="service__num mb-3 text-sm font-medium text-accent" aria-hidden="true">0{i + 1} / 0{services.length}</p>
+          <h3 class="service__title h3 text-white!">{title}</h3>
+          {text.map((t) => <p class="service__text mt-4 text-white/75">{t}</p>)}
+          <Btn href="#consult" tone="accent" class="mt-7" data-request={`Услуга: ${title.toLowerCase()}`}>Обсудить задачу</Btn>
+        </li>
+      ))}
+    </ul>
+    <div class="services__bar" aria-hidden="true"><i data-services-bar></i></div>
+  </div>
+</section>

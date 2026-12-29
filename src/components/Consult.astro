@@ -1,0 +1,26 @@
+---
+import Btn from './Btn.astro';
+import Eyebrow from './Eyebrow.astro';
+const fields = [['name', 'Имя', 'text'], ['email', 'Почта', 'email'], ['phone', 'Номер телефона', 'tel']];
+const input = 'peer block w-full resize-none border-b border-[#8b8480] text-coal bg-transparent pt-3 pb-2.5 text-base outline-none transition-colors focus:border-coal';
+const label = 'pointer-events-none absolute top-3 left-0 origin-left text-ink transition-transform peer-focus:-translate-y-5 peer-focus:scale-80 peer-[:not(:placeholder-shown)]:-translate-y-5 peer-[:not(:placeholder-shown)]:scale-80';
+---
+<section id="consult" class="rails rails--dark relative bg-brown text-white">
+  <div class="wrap grid gap-10 pt-(--gap) lg:grid-cols-[1.15fr_1fr] lg:gap-[6%]">
+    <div class="flex flex-col"><Eyebrow>Бесплатная консультация</Eyebrow><h2 class="h2-xl">Больше чем аренда: отвечаем за подъем</h2><p class="mt-6 max-w-md text-lg">Расскажите о задаче. Подберем кран, посчитаем стоимость и предложим дату.</p>
+      <img src="/photos/ac50-cut.webp" alt="" width="1500" height="1098" loading="lazy" class="crane-cut mt-10 hidden w-full max-w-none -mb-20 lg:block" /></div>
+    <div class="relative z-1 bg-white p-6 text-ink lg:-mb-16 lg:p-10">
+      {/* data-endpoint: адрес обработчика заявок (POST, JSON). Пусто — демо, форма ничего не отправляет */}
+      <form class="grid justify-items-start gap-7" novalidate data-form data-endpoint="">
+        <div class="grid w-full max-w-2xl gap-6">
+          {fields.map(([n, t, type]) => <div class="relative"><input class={input} id={`f-${n}`} name={n} type={type} autocomplete={n === 'phone' ? 'tel' : n} placeholder=" " required aria-describedby={`e-${n}`} /><label class={label} for={`f-${n}`}>{t}</label><p id={`e-${n}`} class="mt-1 text-sm text-error empty:hidden" aria-live="polite" /></div>)}
+          <div class="relative"><textarea class={input} id="f-message" name="message" rows="1" maxlength="3000" placeholder=" "></textarea><label class={label} for="f-message">Кратко опишите ваш запрос</label></div>
+        </div>
+        <div class="absolute -left-[9999px]" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" /></div>
+        <div><label class="flex cursor-pointer items-center gap-2.5 text-sm text-ink"><input class="size-5 flex-none accent-coal" type="checkbox" name="agree" required aria-describedby="e-agree" /><span>Даю согласие на обработку персональных данных</span></label><p id="e-agree" class="mt-1 text-sm text-error empty:hidden" aria-live="polite" /></div>
+        <Btn type="submit" tone="accent" frame={false}>Получить консультацию</Btn>
+        <p data-status role="status" class="text-coal empty:hidden"></p>
+      </form>
+    </div>
+  </div>
+</section>

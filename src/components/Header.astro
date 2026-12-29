@@ -1,0 +1,25 @@
+---
+import Btn from './Btn.astro';
+import Logo from './Logo.astro';
+import { phone, links } from '../data.js';
+const burger = 'grid size-11 flex-none place-content-center gap-1.25 border border-white/25 transition-colors hover:border-accent xl:hidden';
+---
+<header data-header class="header fixed inset-x-0 top-0 z-20 border-b border-white/15 text-white">
+  <div class="wrap flex h-(--head) items-center gap-6 whitespace-nowrap">
+    <a href="#main" class="flex items-center gap-2.5" aria-label="Высота Кран, демо — наверх"><Logo /></a>
+    <nav class="ml-6 hidden gap-7 text-[15px] font-medium xl:flex" aria-label="Основные разделы">{links.map(([t, h]) => <a href={h} class="py-3 transition-colors hover:text-accent">{t}</a>)}</nav>
+    <a href={phone.href} class="ml-auto hidden text-lg font-medium transition-colors hover:text-accent md:block">{phone.text}</a>
+    <div class="hidden md:block"><Btn href="#consult" tone="accent" frame={false}>Оставить заявку</Btn></div>
+    <button type="button" data-menu-open class={`${burger} max-md:ml-auto`} aria-label="Открыть меню" aria-haspopup="dialog">{[1, 2, 3].map(() => <span class="h-0.5 w-4.5 bg-white" />)}</button>
+  </div>
+</header>
+<dialog data-menu class="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-night text-white" aria-label="Меню сайта">
+  <div class="wrap flex h-(--head) items-center justify-between"><span class="flex items-center gap-2.5"><Logo /></span>
+    <button type="button" data-menu-close class={burger} aria-label="Закрыть меню"><span class="col-start-1 row-start-1 h-0.5 w-5 rotate-45 bg-white" /><span class="col-start-1 row-start-1 h-0.5 w-5 -rotate-45 bg-white" /></button>
+  </div>
+  <nav class="wrap pt-6 pb-10" aria-label="Навигация по сайту">
+    <ul>{links.map(([t, h]) => <li><a href={h} class="block border-b border-white/15 py-4 font-display text-3xl transition-colors hover:text-accent">{t}</a></li>)}</ul>
+    <a href={phone.href} class="mt-8 mb-6 block text-xl font-medium text-accent">{phone.text}</a>
+    <Btn href="#consult" tone="accent" frame={false}>Оставить заявку</Btn>
+  </nav>
+</dialog>

@@ -1,0 +1,176 @@
+@import 'tailwindcss';
+
+/* Палитра: светлый фон, тёмно-коричневый и оранжевый акцент. Шрифты: Onest — заголовки, Inter — текст. */
+@theme {
+  --color-paper: #f6f6f6;
+  --color-coal: #1d1d1d;
+  --color-ink: #524d4a;
+  --color-night: #14100d;
+  --color-brown: #461e15;
+  --color-sand: #bdb3ac;
+  --color-line: #e3e0dd;
+  --color-accent: #f49301;
+  --color-error: #b3261e;
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: Onest, Inter, sans-serif;
+}
+:root {
+  --m: clamp(16px, 2.1vw, 40px);
+  --gap: clamp(80px, 10vw, 170px);
+  --head: 68px;
+  --wrap: 1560px;
+}
+@media (width >= 64rem) { :root { --head: 92px; } }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 0; }
+  body { overflow-x: clip; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  h1, h2, h3 { text-wrap: balance; }
+  h2, h3 { color: var(--color-coal); }
+  .text-white h2 { color: #fff; }
+}
+@utility wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--m); }
+@utility h1 { font: 500 clamp(2.9rem, 1.3rem + 5.4vw, 6.6rem)/1 var(--font-display); letter-spacing: -0.035em; }
+@utility h2 { font: 500 clamp(2rem, 1.35rem + 2.5vw, 4rem)/1.04 var(--font-display); letter-spacing: -0.03em; }
+@utility h2-xl { font: 500 clamp(2.2rem, 1.4rem + 3.1vw, 4.9rem)/1.02 var(--font-display); letter-spacing: -0.03em; }
+@utility h3 { font: 500 clamp(1.35rem, 1.15rem + 0.75vw, 1.9rem)/1.15 var(--font-display); letter-spacing: -0.02em; }
+@utility h4 { font: 500 clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem)/1.2 var(--font-display); letter-spacing: -0.015em; color: var(--color-coal); }
+
+@layer components {
+  /* Огромное название, которое гаснет книзу */
+  .word {
+    font: 700 21vw/.8 var(--font-display); letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap;
+    color: transparent; background: linear-gradient(var(--color-accent) 8%, rgb(244 147 1 / 0) 96%) text; user-select: none;
+  }
+  /* Тонкие вертикальные линии сетки */
+  .rails::before {
+    content: ''; position: absolute; inset: 0; margin-inline: auto; width: calc(min(100%, var(--wrap)) - 2 * var(--m)); pointer-events: none; opacity: .08;
+    background: linear-gradient(#1d1d1d, #1d1d1d) 50% 0/1px 100% no-repeat; border-inline: 1px solid #1d1d1d;
+  }
+  .rails--dark::before { z-index: 1; border-color: #fff; background-image: linear-gradient(#fff, #fff); }
+
+  /* Кнопка с уголками */
+  .btn--frame {
+    --c: linear-gradient(currentColor, currentColor);
+    padding: 5px;
+    background: var(--c) 0 0/8px 1px, var(--c) 0 0/1px 8px, var(--c) 100% 0/8px 1px, var(--c) 100% 0/1px 8px, var(--c) 0 100%/8px 1px, var(--c) 0 100%/1px 8px, var(--c) 100% 100%/8px 1px, var(--c) 100% 100%/1px 8px;
+    background-repeat: no-repeat;
+  }
+  .link { display: inline-flex; align-items: center; gap: 9px; padding-block: 6px; font-weight: 500; color: var(--color-coal); }
+  .link::before { content: ''; width: 6px; height: 6px; background: var(--color-accent); transition: transform .3s; }
+  .link:hover::before { transform: scale(1.7); }
+
+  /* Чертёж крана в прелоудере */
+  .crane { display: block; width: 100%; overflow: visible; }
+  .crane__name { font: 900 34px Inter, sans-serif; }
+  .crane.is-wire :is(path, rect, circle, line, ellipse):not(defs *) { fill: var(--color-night); stroke: var(--color-accent); stroke-width: 1.3; opacity: 1; }
+  .crane.is-wire .crane__name { fill: none; stroke: var(--color-accent); }
+  .crane.is-wire .crane__shadow { display: none; }
+
+  .preloader { display: none; }
+  .intro .preloader { display: grid; transition: opacity .6s, visibility .6s; }
+  .intro.ready .preloader { opacity: 0; visibility: hidden; }
+  .preloader__pic { clip-path: inset(-60% calc(100% - 110% * var(--load, 0)) -10% -10%); }
+
+  .header { transition: transform .35s, background-color .35s; }
+  .header.is-solid { background: var(--color-night); }
+  .header.is-hidden:not(:focus-within) { transform: translateY(-100%); }
+
+  /* Первый экран */
+  .hero { background: radial-gradient(90% 80% at 85% 25%, #4a3329, transparent 70%), var(--color-night); }
+  .hero__stage { height: 74vw; max-height: 52svh; }
+  .hero__stage .word { text-align: center; }
+  .hero__crane { position: absolute; left: 1%; right: -7%; bottom: 7%; }
+  .hero__crane img { position: relative; display: block; width: 100%; height: auto; }
+  .hero__crane::before { content: ''; position: absolute; left: 4%; right: -1%; bottom: -3%; height: 17%; background: radial-gradient(closest-side, rgb(0 0 0 / .85), rgb(0 0 0 / .5) 55%, transparent); filter: blur(6px); }
+  .hero__beacon { position: absolute; left: 45.8%; top: 40%; width: 9%; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgb(255 170 60 / .95), rgb(255 120 0 / .35) 40%, transparent); mix-blend-mode: screen; animation: beacon 1.6s infinite; }
+  @media (width >= 64rem) {
+    .hero__stage { height: auto; max-height: none; top: calc(var(--head) + 2.6vw); bottom: 0; right: 0; width: 66%; }
+    .hero__stage .word { font-size: 14.6vw; scale: 1 1.55; transform-origin: top; }
+    .hero__crane { left: auto; right: 3%; bottom: 6%; width: min(90%, 112svh); }
+  }
+  /* Кран выезжает на площадку после загрузки */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__crane { animation: arrive 1.9s cubic-bezier(.16, .8, .24, 1) backwards; }
+    .intro:not(.ready) .hero__crane { animation-play-state: paused; }
+  }
+  .crane-cut { height: auto; filter: drop-shadow(0 18px 14px rgb(20 16 13 / .35)); }
+
+  /* Снимок с вырезанными квадратами */
+  .mosaic::before, .mosaic::after { content: ''; position: absolute; width: var(--q); aspect-ratio: 1; background: var(--color-paper); }
+  .mosaic { --q: 15%; }
+  .mosaic::before { top: 0; left: 55%; }
+  .mosaic::after { top: 0; right: 0; }
+  .mosaic--b::before { top: auto; bottom: 0; left: 0; }
+  .mosaic--b::after { top: auto; right: auto; bottom: 0; left: 15%; transform: translateY(-100%); }
+
+  /* Услуги: ролик на весь экран, перематывается скроллом (is-scrub ставит main.js) */
+  .services:not(.is-scrub) :is(.services__stage, .services__bar) { display: none; }
+  .services.is-scrub {
+    --film: min(100vw, 50svh);
+    height: 680vh;
+    .services__screen { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; overflow: hidden; }
+    .services__stage { position: absolute; inset: 0; bottom: auto; top: 56px; height: var(--film); }
+    .services__stage video { width: var(--film); height: 100%; margin-inline: auto; mask: linear-gradient(transparent, #000 6%, #000 94%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
+    [data-scene] { opacity: var(--show, 0); transform: translateY(var(--dy, 0)); pointer-events: none; will-change: opacity, transform; }
+    [data-scene].is-on { pointer-events: auto; }
+    .services__head { position: absolute; inset: auto 0 11svh; }
+    .services__list { position: static; display: block; margin: 0; }
+    .service { position: absolute; inset-inline: max(var(--m), (100vw - var(--film)) / 2 * var(--tab, 0)); top: calc(56px + var(--film) + 2svh); }
+    .service__photo { display: none; }
+    .service__text ~ .service__text { display: none; }
+    .services__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(255 255 255 / .12); }
+    .services__bar i { display: block; height: 100%; background: var(--color-accent); transform: scaleX(0); transform-origin: left; }
+    @media (width >= 40rem) { --tab: 1; }
+    @media (height < 700px) { --film: min(100vw, 40svh); }
+    /* Широкий ролик: компьютер и телефон на боку (то же условие в main.js) */
+    @media (width >= 64rem), (orientation: landscape) and (height < 35rem) {
+      .services__stage { top: 0; height: 100%; }
+      .services__stage video { width: 100%; object-fit: cover; mask: none; }
+      .services__head { inset: 15svh 0 auto; }
+      .service { top: 50%; translate: 0 -50%; left: auto; width: min(31vw, 500px); right: max(var(--m), 3.5vw); }
+      .service:nth-child(even) { right: auto; left: max(var(--m), 3.5vw); }
+      .service__title { font-size: clamp(1.35rem, 2.9vw, 3.2rem) !important; line-height: 1.06 !important; }
+    }
+    @media (width >= 64rem) {
+      .service__text { font-size: 1.125rem; }
+      .service__text ~ .service__text { display: block; }
+    }
+  }
+
+  /* Парк: карточки ложатся стопкой */
+  @media (width >= 64rem) and (height >= 600px) { .fleet-card { position: sticky; top: calc(12vh + var(--i) * 14px); box-shadow: 0 -12px 40px rgb(29 29 29 / .1); } }
+
+  /* Шаги */
+  .steps__screen { display: flex; flex-direction: column; justify-content: flex-end; min-height: 92vw; padding-top: var(--gap); }
+  .steps__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% 50%; }
+  .steps__screen::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(51 28 16 / .3), rgb(45 24 14 / .55) 50%, var(--color-night) 96%); }
+  .steps__screen > .wrap, .steps__word { z-index: 1; }
+  .steps__word { position: relative; padding-inline: var(--m); margin-bottom: -4vw; }
+  @media (width >= 64rem) {
+    .steps__screen { display: block; min-height: 0; padding-top: 0; }
+    .steps__photo { object-position: 50% 40%; }
+    .steps__word { position: absolute; left: 0; bottom: 25vh; margin: 0; font-size: 17vw; }
+  }
+
+  .faq summary { list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq__sign { flex: none; width: 14px; height: 14px; background: linear-gradient(currentColor, currentColor) 50%/100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) 50%/1.5px 100% no-repeat; }
+  .faq[open] .faq__sign { background-size: 100% 1.5px, 0 0; }
+
+  /* Подвал */
+  .footer__road .word { font-size: 21vw; }
+  .footer__crane { position: absolute; right: 6%; bottom: 0; width: min(66vw, 980px); }
+
+  [aria-invalid='true'] { border-color: var(--color-error) !important; }
+  [data-reveal] { transition: opacity .8s, transform .8s; }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) { [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(24px); } }
+}
+@keyframes arrive { from { transform: translateX(75vw); } }
+@keyframes beacon { 0%, 55%, 100% { opacity: .15; } 20%, 30% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

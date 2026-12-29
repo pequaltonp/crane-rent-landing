@@ -1,0 +1,14 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { steps } from '../data.js';
+---
+<section data-steps class="steps relative bg-night text-white">
+  <div class="steps__screen relative overflow-hidden lg:sticky lg:top-0 lg:h-screen">
+    <img src="/photos/lift.webp" alt="" loading="lazy" class="steps__photo" />
+    <p class="word steps__word" aria-hidden="true">Высота</p>
+    <div class="wrap relative pb-8 lg:absolute lg:inset-x-0 lg:bottom-[8vh] lg:pb-0"><Eyebrow>Как это работает</Eyebrow><h2 class="h2 max-w-xl">Три шага от заявки до подъема</h2></div>
+  </div>
+  <div class="wrap pointer-events-none relative pb-(--gap) lg:-mt-[60vh] lg:pb-[24vh]">
+    <ol class="grid gap-5 lg:ml-auto lg:w-[35%] lg:gap-[12vh]">{steps.map(([t, d], i) => <li class="pointer-events-auto flex gap-5 bg-white p-6 text-ink lg:p-9"><span class="font-display text-5xl leading-none font-semibold text-[#cfcac6]" aria-hidden="true">0{i + 1}</span><div><h3 class="h3">{t}</h3><p class="mt-3">{d}</p></div></li>)}</ol>
+  </div>
+</section>

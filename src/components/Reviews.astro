@@ -1,0 +1,18 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { reviews } from '../data.js';
+---
+<section class="rails relative pt-(--gap)" aria-labelledby="rev-t">
+  <div class="wrap">
+    <div class="text-center"><Eyebrow>Отзывы</Eyebrow><h2 class="h2 mx-auto max-w-2xl" id="rev-t">Что говорят клиенты</h2></div>
+    <div class="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-3 lg:gap-8">
+      {reviews.map(([q, who, where]) => (
+        <figure class="flex flex-col bg-white p-6 lg:p-8" data-reveal>
+          <figcaption class="flex items-start justify-between gap-4 border-b border-line pb-5"><span><span class="h4 block text-coal">{who}</span><span class="mt-1 block text-sm">{where}</span></span>
+            <svg class="w-9 flex-none fill-[#d9d5d1]" viewBox="0 0 36 26" aria-hidden="true"><path d="M0 0h15v14L8 26H1l4-11H0zM21 0h15v14l-7 12h-7l4-11h-5z" /></svg></figcaption>
+          <blockquote class="pt-5 text-lg">«{q}»</blockquote>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

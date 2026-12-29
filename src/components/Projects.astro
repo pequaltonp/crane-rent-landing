@@ -1,0 +1,20 @@
+---
+import Btn from './Btn.astro';
+import Eyebrow from './Eyebrow.astro';
+import { projects } from '../data.js';
+---
+<section id="projects" class="rails relative pt-(--gap)">
+  <div class="wrap">
+    <div class="flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-end"><div><Eyebrow>Проекты</Eyebrow><h2 class="h2 max-w-3xl">Монтаж и перемещение тяжелого оборудования</h2></div><Btn href="#consult" class="flex-none">Обсудить проект</Btn></div>
+    <div class="mt-10 grid gap-8 md:grid-cols-2 lg:mt-14">
+      {projects.map((p) => (
+        <article data-reveal>
+          <img src={`/photos/${p.image}.webp`} alt="" width="1200" height="1040" loading="lazy" decoding="async" class="aspect-[1.15] w-full object-cover" />
+          <h3 class="h3 mt-6">{p.title}</h3>
+          <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">{p.meta.map((m) => <li>{m}</li>)}</ul>
+          <a href="#consult" class="link mt-5" data-request={`Похожий проект: ${p.title.toLowerCase()}`}>Нужен похожий</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

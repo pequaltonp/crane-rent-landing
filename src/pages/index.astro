@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Numbers from '../components/Numbers.astro';
+import Why from '../components/Why.astro';
+import Steps from '../components/Steps.astro';
+import Faq from '../components/Faq.astro';
+import Fleet from '../components/Fleet.astro';
+import Services from '../components/Services.astro';
+import Projects from '../components/Projects.astro';
+import Reviews from '../components/Reviews.astro';
+import Consult from '../components/Consult.astro';
+import News from '../components/News.astro';
+import Footer from '../components/Footer.astro';
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Высота Кран (демо) — аренда автокранов и спецтехники</title>
+    <meta name="description" content="Демо-лендинг: аренда автокранов от 45 до 700 тонн, грузоподъемные работы, перевозка, обучение, инспекция и ремонт техники. Компания вымышлена." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#14100d" />
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+    <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) document.documentElement.classList.add('intro');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Onest:wght@400..700&display=swap" />
+    <link rel="preload" href="/photos/hero.webp" as="image" />
+  </head>
+  <body class="bg-paper leading-normal text-ink">
+    <a href="#main" class="fixed -top-20 left-3 z-99 bg-accent px-4 py-2.5 text-coal focus:top-3">Перейти к содержимому</a>
+    <div class="preloader fixed inset-0 z-50 place-content-center justify-items-center gap-10 bg-night text-white" aria-hidden="true"><div class="preloader__pic w-[min(66vw,900px)]"><div data-crane data-wire="1" data-angle="6"></div></div><p class="h2"><span data-count>0</span>%</p></div>
+    <Header />
+    <main id="main"><Hero /><About /><Numbers /><Services /><Why /><Fleet /><Steps /><Projects /><Reviews /><Faq /><Consult /><News /></main>
+    <Footer />
+    <script>import '../scripts/main.js';</script>
+  </body>
+</html>

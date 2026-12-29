@@ -1,0 +1,25 @@
+---
+import Logo from './Logo.astro';
+import { phone, links } from '../data.js';
+import credits from '../photo-credits.json';
+const link = 'transition-colors hover:text-accent';
+---
+<footer id="contacts" class="rails rails--dark relative overflow-hidden bg-night pt-(--gap) text-white">
+  <div data-road class="footer__road relative" aria-hidden="true"><p class="word text-center">Высота</p>
+    <!--<img data-truck src="/photos/ac700-cut.webp" alt="" loading="lazy" class="footer__crane" />-->
+  </div>
+  <div class="wrap relative z-1">
+    <div class="grid gap-10 border border-white/15 bg-[#1b1613]/85 p-6 backdrop-blur-md sm:grid-cols-2 lg:grid-cols-[1.3fr_.8fr_1fr_1.2fr] lg:p-12">
+      <div><span class="flex items-center gap-2.5"><Logo /></span><p class="mt-5 max-w-60 text-sand">Аренда автокранов с экипажем по Казахстану.</p></div>
+      <nav aria-label="Разделы сайта"><ul class="space-y-3 text-lg">{links.slice(0, 5).map(([t, h]) => <li><a href={h} class={link}>{t}</a></li>)}</ul></nav>
+      <address class="not-italic"><a href={phone.href} class="block text-xl text-accent">{phone.text}</a><a href="mailto:info@example.com" class={`mt-1.5 block text-lg ${link}`}>info@example.com</a><p class="mt-5 text-sand">Казахстан, г.&nbsp;Алматы<br />Офис: Пн–Пт, 09:00–18:00</p></address>
+      <div><h2 class="h3 text-white!">Нужен кран на конкретную дату?</h2><p class="mt-3 text-sand">Оставьте заявку, проверим свободную технику.</p><a href="#consult" class="link mt-5 text-white!">Оставить заявку</a></div>
+    </div>
+    <div class="space-y-2.5 py-9 text-sm text-sand">
+      <p><span class="text-accent">Демо-сайт.</span> Компания, контакты, проекты и отзывы вымышлены, услуги не оказываются.</p>
+      <details><summary class="w-max cursor-pointer py-1">Авторы фотографий и 3D-модели</summary>
+        <p class="mt-2 max-w-4xl leading-relaxed [&_a]:underline [&_a]:underline-offset-3">Фото с Wikimedia Commons. Кадрированы, с части снимков убраны надписи, некоторые краны вырезаны из фона; изменённые версии распространяются на условиях исходных лицензий. {credits.map((c, i) => <><a href={c.page} target="_blank" rel="noopener">{c.title}</a> — {c.by}, <a href={c.licenseUrl} target="_blank" rel="noopener">{c.license}</a>{i < credits.length - 1 ? '; ' : '.'}</>)} Кран в ролике «Услуги»: 3D-модель <a href="https://sketchfab.com/3d-models/fb62f04101694627803d5a829b8893f0" target="_blank" rel="noopener">Mobile crane</a> — l.ft, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, модель доработана и перекрашена.</p>
+      </details>
+    </div>
+  </div>
+</footer>
